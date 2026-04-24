@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مصنع الزعيم للحجر الصناعي — جنين، فلسطين</title>
+  <meta name="description" content="مصنع الزعيم للحجر الصناعي — رائد في صناعة الحجر الفلسطيني الأصيل. جنين، فلسطين.">
+  <meta property="og:title" content="مصنع الزعيم للحجر الصناعي">
+  <meta property="og:description" content="نبني بالحجر... نبني للأجيال">
+  <meta property="og:type" content="website">
+
+  <!-- Preload hero image -->
+  <link rel="preload" as="image" href="assets/scene1.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-logo-ar">الزعيم</span>
+        <span class="loader-logo-en" dir="ltr">AL-ZAIM</span>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <p class="loader-text">جارٍ التحميل...</p>
+    </div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div id="scrollProgress" role="progressbar" aria-label="تقدم التمرير"></div>
+
+  <!-- Custom Cursor (desktop only) -->
+  <div id="cursorRing" aria-hidden="true"></div>
+  <div id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="الصفحة الرئيسية">
+        <span class="logo-ar">الزعيم</span>
+        <span class="logo-en" dir="ltr">AL-ZAIM</span>
+      </a>
+
+      <div class="nav-links" role="list">
+        <a href="#projects" role="listitem">أعمالنا</a>
+        <a href="#services" role="listitem">خدماتنا</a>
+        <a href="#about" role="listitem">عن الزعيم</a>
+        <a href="#contact" role="listitem">تواصل معنا</a>
+      </div>
+
+      <div class="nav-end">
+        <button class="lang-toggle" id="langToggle" aria-label="تغيير اللغة" dir="ltr">
+          <span class="lang-ar active">AR</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileMenu" aria-hidden="true" role="dialog" aria-label="قائمة التنقل">
+    <button class="mobile-close" id="mobileClose" aria-label="إغلاق القائمة">✕</button>
+    <nav class="mobile-nav">
+      <a href="#projects" class="mobile-link">أعمالنا</a>
+      <a href="#services" class="mobile-link">خدماتنا</a>
+      <a href="#about" class="mobile-link">عن الزعيم</a>
+      <a href="#contact" class="mobile-link">تواصل معنا</a>
+    </nav>
+    <div class="mobile-bottom">
+      <p class="mobile-tagline">نبني بالحجر... نبني للأجيال</p>
+      <p class="mobile-location" dir="ltr">Nablus, Palestine</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO SECTION — 3-SCENE CINEMATIC
+  ═══════════════════════════════════════ -->
+  <section id="hero" aria-label="المشهد التمهيدي للزعيم">
+    <div class="hero-sticky">
+      <div class="hscrub-bg" aria-hidden="true"></div>
+      <div class="hscrub-glow" aria-hidden="true"></div>
+      <div class="hscrub-vignette" aria-hidden="true"></div>
+      <div class="hscrub-layout">
+        <div class="hscrub-title-top" id="heroTitleTop" aria-hidden="true">
+          <span class="hscrub-word-ar hscrub-word-top">الزعيم</span>
+        </div>
+        <div class="hscrub-card" id="heroCard">
+          <img id="heroScene1" class="hscrub-img" src="assets/scene1.png" alt="فيلا فلسطينية عند الغسق" loading="eager" fetchpriority="high">
+          <img id="heroScene2" class="hscrub-img" src="assets/scene2.png" alt="تفاصيل الحجر الفلسطيني" loading="eager">
+          <img id="heroScene3" class="hscrub-img" src="assets/scene3.png" alt="واجهة حجرية متناظرة" loading="eager">
+          <div class="hscrub-card-inset" aria-hidden="true"></div>
+        </div>
+        <div class="hscrub-title-bottom" id="heroTitleBottom" aria-hidden="true">
+          <span class="hscrub-word-ar hscrub-word-bottom">للحجر الصناعي</span>
+          <span class="hscrub-word-en" dir="ltr">Industrial Stone · Nablus, Palestine</span>
+        </div>
+      </div>
+      <div class="hscrub-scroll-hint" id="heroScrollHint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>مرر للأسفل</span>
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2 — ABOUT / IDENTITY
+  ═══════════════════════════════════════ -->
+  <section id="about" aria-labelledby="aboutHeading">
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-ornament">◆</span>
+    </div>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-deco" aria-hidden="true">
+          <span class="deco-quote">"</span>
+          <div class="deco-lines">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="eyebrow">من نحن</p>
+          <h2 class="section-heading reveal-heading" id="aboutHeading">
+            <span>الزعيم — إرث من الحجر</span>
+          </h2>
+          <p class="about-body reveal-text">
+            مصنع الزعيم للحجر الصناعي، رائد في صناعة الحجر الفلسطيني الأصيل.
+            نجمع بين حرفية الأجداد وتقنيات العصر لنقدم منتجات تدوم للأبد.
+          </p>
+          <p class="about-body reveal-text">
+            من جنين إلى كل ربوع فلسطين، نفخر بأن أعمالنا تزيّن
+            أجمل البيوت والمنشآت بحجارة تحكي تاريخنا وتعكس هويتنا.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="10">10</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <span class="stat-label">سنة خبرة</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="50">50</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <span class="stat-label">مشروع منجز</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="100">100</span>
+                <span class="stat-suffix">٪</span>
+              </div>
+              <span class="stat-label">جودة مضمونة</span>
+            </div>
+            <div class="stat-item stat-location-item">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                  <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+              </div>
+              <span class="stat-location-name">جنين</span>
+              <span class="stat-label">فلسطين</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3 — SERVICES
+  ═══════════════════════════════════════ -->
+  <section id="services" aria-labelledby="servicesHeading">
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-ornament">◆</span>
+    </div>
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">خدماتنا</p>
+        <h2 class="section-heading reveal-heading" id="servicesHeading">
+          <span>كل ما تحتاجه لبناء بيت من حجر أصيل</span>
+        </h2>
+        <p class="section-sub-en reveal-text" dir="ltr">Our Services</p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card" data-index="0">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="22" width="16" height="8" rx="1"/>
+              <rect x="24" y="22" width="16" height="8" rx="1"/>
+              <rect x="14" y="32" width="16" height="8" rx="1"/>
+              <rect x="4" y="12" width="10" height="8" rx="1"/>
+              <rect x="18" y="12" width="14" height="8" rx="1"/>
+              <rect x="36" y="12" width="8" height="8" rx="1"/>
+              <rect x="4" y="4" width="16" height="6" rx="1"/>
+              <rect x="24" y="4" width="16" height="6" rx="1"/>
+            </svg>
+          </div>
+          <h3 class="service-title">الحجر الصناعي</h3>
+          <p class="service-desc">إنتاج حجر صناعي عالي الجودة بأشكال وألوان متعددة تحاكي الحجر الطبيعي الفلسطيني الأصيل</p>
+          <div class="service-border-line" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card" data-index="1">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="8" width="40" height="36" rx="1"/>
+              <path d="M4 18h40"/>
+              <path d="M14 18v6"/>
+              <path d="M24 18v6"/>
+              <path d="M34 18v6"/>
+              <path d="M18 8 Q24 2 30 8"/>
+              <path d="M20 36 Q24 30 28 36"/>
+              <line x1="24" y1="36" x2="24" y2="44"/>
+              <line x1="16" y1="44" x2="32" y2="44"/>
+            </svg>
+          </div>
+          <h3 class="service-title">واجهات المباني</h3>
+          <p class="service-desc">تصميم وتركيب واجهات حجرية للمباني السكنية والتجارية بحرفية عالية وتشطيب احترافي</p>
+          <div class="service-border-line" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card" data-index="2">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 44h40"/>
+              <path d="M8 44V24l16-14 16 14v20"/>
+              <rect x="18" y="30" width="12" height="14" rx="1"/>
+              <path d="M24 10v4"/>
+              <rect x="10" y="28" width="8" height="8" rx="0.5"/>
+              <rect x="30" y="28" width="8" height="8" rx="0.5"/>
+            </svg>
+          </div>
+          <h3 class="service-title">البناء الكامل</h3>
+          <p class="service-desc">نتولى تنفيذ مشاريع البناء من الألف إلى الياء، من التصميم إلى التسليم</p>
+          <div class="service-border-line" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card" data-index="3">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M32 6l10 10-22 22-10 10H4v-6L26 20"/>
+              <path d="M28 10l10 10"/>
+              <circle cx="38" cy="8" r="4"/>
+              <path d="M10 38l4 4"/>
+              <path d="M34 6l2-2a2.83 2.83 0 014 4l-2 2"/>
+            </svg>
+          </div>
+          <h3 class="service-title">الصيانة والترميم</h3>
+          <p class="service-desc">ترميم وصيانة الواجهات الحجرية القديمة وإعادتها إلى رونقها الأصلي</p>
+          <div class="service-border-line" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card" data-index="4">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="24" cy="24" r="3"/>
+              <path d="M24 4v6M24 38v6M4 24h6M38 24h6"/>
+              <path d="M24 7 Q37 7 37 24 Q37 41 24 41 Q11 41 11 24 Q11 7 24 7"/>
+              <line x1="8" y1="8" x2="40" y2="40" stroke-opacity="0.3"/>
+              <line x1="40" y1="8" x2="8" y2="40" stroke-opacity="0.3"/>
+            </svg>
+          </div>
+          <h3 class="service-title">التصميم المعماري</h3>
+          <p class="service-desc">خدمات التصميم والاستشارة المعمارية لضمان الحصول على أفضل النتائج</p>
+          <div class="service-border-line" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card" data-index="5">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="4" width="40" height="40" rx="2"/>
+              <line x1="4" y1="14" x2="44" y2="14"/>
+              <line x1="14" y1="4" x2="14" y2="44"/>
+              <line x1="4" y1="24" x2="14" y2="24"/>
+              <line x1="4" y1="34" x2="14" y2="34"/>
+              <line x1="24" y1="4" x2="24" y2="14"/>
+              <line x1="34" y1="4" x2="34" y2="14"/>
+              <path d="M20 28h16M28 20v16" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="service-title">الحلول المخصصة</h3>
+          <p class="service-desc">تصنيع حجارة بمقاسات وأشكال خاصة حسب متطلبات كل مشروع</p>
+          <div class="service-border-line" aria-hidden="true"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 4 — PROJECTS GALLERY
+  ═══════════════════════════════════════ -->
+  <section id="projects" aria-labelledby="projectsHeading">
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-ornament">◆</span>
+    </div>
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">مشاريعنا</p>
+        <h2 class="section-heading reveal-heading" id="projectsHeading">
+          <span>كل بيت يحكي قصة نفخر بها</span>
+        </h2>
+        <p class="section-sub-en reveal-text" dir="ltr">Our Projects</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" role="group" aria-label="تصفية المشاريع">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="filter-btn" data-filter="nablus" aria-pressed="false">جنين</button>
+        <button class="filter-btn" data-filter="ramallah" aria-pressed="false">رام الله</button>
+        <button class="filter-btn" data-filter="jenin" aria-pressed="false">جنين</button>
+        <button class="filter-btn" data-filter="2024" aria-pressed="false">٢٠٢٤</button>
+        <button class="filter-btn" data-filter="2023" aria-pressed="false">٢٠٢٣</button>
+        <button class="filter-btn" data-filter="2022" aria-pressed="false">٢٠٢٢</button>
+      </div>
+
+      <!-- Projects Grid (rendered by JS) -->
+      <div class="projects-grid" id="projectsGrid" role="list" aria-label="معرض المشاريع">
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="btn-gold-outline" id="loadMoreBtn">
+          <span>عرض المزيد</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-modal="true" role="dialog" aria-label="عرض الصورة" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-container">
+      <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="السابق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="التالي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+      <div class="lightbox-image-area">
+        <img id="lightboxImg" src="" alt="" loading="lazy">
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxMeta"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 5 — TESTIMONIALS
+  ═══════════════════════════════════════ -->
+  <section id="testimonials" aria-labelledby="testimonialsHeading">
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-ornament">◆</span>
+    </div>
+    <div class="testimonials-bg-quote" aria-hidden="true">"</div>
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">آراء عملائنا</p>
+        <h2 class="section-heading reveal-heading" id="testimonialsHeading">
+          <span>ماذا يقول عملاؤنا</span>
+        </h2>
+        <p class="section-sub-en reveal-text" dir="ltr">What Our Clients Say</p>
+      </div>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="الشهادة السابقة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="carousel-viewport" aria-live="polite">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-next" id="carouselNext" aria-label="الشهادة التالية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots" role="group" aria-label="مؤشرات التنقل"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 6 — CONTACT
+  ═══════════════════════════════════════ -->
+  <section id="contact" aria-labelledby="contactHeading">
+    <div class="contact-parallax-bg" aria-hidden="true"></div>
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-ornament">◆</span>
+    </div>
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">تواصل معنا</p>
+        <h2 class="section-heading reveal-heading" id="contactHeading">
+          <span>ابدأ مشروعك اليوم</span>
+        </h2>
+        <p class="contact-sub reveal-text">فريقنا جاهز للإجابة على استفساراتك وتقديم أفضل الحلول لمشروعك</p>
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="contact-methods">
+        <div class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <h3>اتصل بنا</h3>
+          <p class="contact-value">0568 511 119</p>
+          <p class="contact-hint">متاحون من ٨ص حتى ٦م</p>
+        </div>
+
+        <div class="contact-card contact-card-featured">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+          </div>
+          <h3>واتساب</h3>
+          <p class="contact-value">+972 56-851-1119</p>
+          <a href="https://wa.me/972568511119" class="btn-gold-solid contact-wa-btn" target="_blank" rel="noopener noreferrer">
+            ابدأ المحادثة
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </div>
+          <h3>موقعنا</h3>
+          <p class="contact-value">جنين، فلسطين</p>
+          <a href="https://maps.google.com/?q=Nablus,Palestine" class="btn-gold-outline-sm" target="_blank" rel="noopener noreferrer">
+            خريطة Google
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-wrap">
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="formName">الاسم الكريم</label>
+              <input type="text" id="formName" name="name" placeholder="اسمك الكريم" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="formPhone">رقم الجوال</label>
+              <input type="tel" id="formPhone" name="phone" placeholder="05XXXXXXXX" autocomplete="tel" dir="ltr">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="formCity">المدينة</label>
+            <input type="text" id="formCity" name="city" placeholder="مدينتك">
+          </div>
+          <div class="form-group">
+            <label for="formMessage">رسالتك / تفاصيل المشروع</label>
+            <textarea id="formMessage" name="message" rows="4" placeholder="أخبرنا عن مشروعك..."></textarea>
+          </div>
+          <button type="submit" class="btn-form-submit" id="formSubmitBtn">
+            <span class="btn-label">أرسل طلبك</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+          <div class="form-success" id="formSuccess" aria-live="polite" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            تم الإرسال بنجاح — سنتواصل معك قريباً
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-top-border" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand (RIGHT in RTL) -->
+        <div class="footer-col footer-brand">
+          <a href="#hero" class="footer-logo" aria-label="الصفحة الرئيسية">
+            <span class="logo-ar">الزعيم</span>
+            <span class="logo-en" dir="ltr">AL-ZAIM</span>
+          </a>
+          <p class="footer-tagline">نبني بالحجر... نبني للأجيال</p>
+          <p class="footer-location" dir="ltr">Nablus, Palestine</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/972568511119" class="social-link" aria-label="WhatsApp" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links (CENTER) -->
+        <div class="footer-col footer-links">
+          <h4 class="footer-col-title">روابط سريعة</h4>
+          <nav aria-label="روابط التذييل">
+            <a href="#about">عن الزعيم</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#projects">مشاريعنا</a>
+            <a href="#testimonials">آراء العملاء</a>
+            <a href="#contact">تواصل معنا</a>
+          </nav>
+        </div>
+
+        <!-- Col 3: Contact Info (LEFT in RTL) -->
+        <div class="footer-col footer-contact-info">
+          <h4 class="footer-col-title">معلومات التواصل</h4>
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span>جنين، فلسطين</span>
+          </div>
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <span>0568 511 119</span>
+          </div>
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>shoojjaayyoosseeff@gmail.com</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© ٢٠٢٥ مصنع الزعيم للحجر الصناعي — جميع الحقوق محفوظة</p>
+        <p class="footer-bottom-en" dir="ltr">Nablus, Palestine · Crafting Heritage Since 2004</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
